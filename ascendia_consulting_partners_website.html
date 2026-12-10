@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ascendia Consulting Partners | BioPharma Tech &amp; AI Advisory</title>
+  <meta name="description" content="Executive management consulting, enterprise AI oversight, and portfolio delivery for Pharmaceuticals, Biotech, and Life Sciences. 20+ years of proven results." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              light: '#173A5C',
+              dark: '#091A2B',
+            },
+            teal: {
+              bio: '#0D7377',
+              hover: '#0A5C60',
+              soft: '#E6F3F3',
+            },
+            coolgray: '#F4F7F9',
+            slatebody: '#334155',
+            borderlight: '#E2E8F0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(15, 41, 66, 0.06)',
+            cardHover: '0 12px 28px -4px rgba(15, 41, 66, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth view transitions */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #334155;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active nav link underline indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link.active-link {
+      color: #0D7377;
+      font-weight: 600;
+    }
+    .nav-link.active-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background-color: #0D7377;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slatebody selection:bg-teal-bio selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & NAVIGATION                                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderlight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo (Returns to Home) -->
+        <a href="#home" data-route="home" class="flex items-center gap-3 group focus:outline-none" aria-label="Ascendia Consulting Partners Home">
+          <!-- Custom Minimalist Geometric Upward Peak / Chevron SVG -->
+          <svg class="w-10 h-10 flex-shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="44" height="44" rx="10" fill="#F4F7F9" />
+            <path d="M10 31L22 11L34 31H28.8L22 19.6L15.2 31H10Z" fill="#0F2942" />
+            <path d="M16.5 31L22 21.8L27.5 31H23.6L22 28.2L20.4 31H16.5Z" fill="#0D7377" />
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-heading font-extrabold text-xl tracking-[0.14em] text-navy">ASCENDIA</span>
+            <span class="text-[10px] font-semibold tracking-[0.22em] text-slate-500 uppercase mt-1">Consulting Partners</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#home" data-route="home" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Home</a>
+          <a href="#services" data-route="services" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Services</a>
+          <a href="#case-studies" data-route="case-studies" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Case Studies</a>
+          <a href="#about" data-route="about" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">About</a>
+          <a href="#contact" data-route="contact" class="nav-link text-sm font-medium text-slate-600 hover:text-navy transition-colors">Contact</a>
+          <a href="#contact" data-route="contact" class="ml-2 inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-teal-bio hover:bg-teal-hover shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+            Start a Conversation
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-navy hover:bg-coolgray focus:outline-none focus:ring-2 focus:ring-teal-bio" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-borderlight bg-white shadow-lg">
+      <div class="px-4 pt-3 pb-6 space-y-1.5">
+        <a href="#home" data-route="home" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-coolgray hover:text-navy">Home</a>
+        <a href="#services" data-route="services" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-coolgray hover:text-navy">Services</a>
+        <a href="#case-studies" data-route="case-studies" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-coolgray hover:text-navy">Case Studies</a>
+        <a href="#about" data-route="about" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-coolgray hover:text-navy">About</a>
+        <a href="#contact" data-route="contact" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-coolgray hover:text-navy">Contact</a>
+        <div class="pt-3 px-2">
+          <a href="#contact" data-route="contact" class="block w-full text-center px-5 py-3 rounded-lg text-base font-semibold text-white bg-teal-bio hover:bg-teal-hover transition-colors">
+            Start a Conversation
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER (5 DEDICATED PAGE VIEWS)                       -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME                                                        -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-view active" aria-label="Home">
+
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-navy-dark via-navy to-[#14395B] text-white">
+        <!-- Subtle Geometric SVG Accent -->
+        <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none select-none" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M120 600L360 140L600 600H120Z" stroke="#FFFFFF" stroke-width="1.5" />
+          <path d="M220 600L410 240L600 600H220Z" stroke="#0D7377" stroke-width="2" />
+          <circle cx="360" cy="140" r="6" fill="#0D7377" />
+          <line x1="0" y1="480" x2="600" y2="480" stroke="#FFFFFF" stroke-opacity="0.25" stroke-dasharray="4 6" />
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs sm:text-sm font-medium tracking-wide mb-6">
+              <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+              BioPharma &bull; Biotechnology &bull; Life Sciences
+            </div>
+            <h1 class="font-heading text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-white">
+              Audacious BioPharma Goals. Delivered Without the Big-Firm Theater.
+            </h1>
+            <p class="mt-6 text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
+              Executive management consulting, enterprise AI oversight, and portfolio delivery for Pharmaceuticals, Biotech, and Life Sciences. Twenty years of turning complex clinical, R&amp;D, and technology initiatives into measurable reality.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row gap-4">
+              <a href="#contact" data-route="contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-white bg-teal-bio hover:bg-teal-hover shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5">
+                Start a Conversation
+              </a>
+              <a href="#case-studies" data-route="case-studies" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-white border border-white/30 hover:bg-white/10 transition-all duration-200">
+                See the Track Record
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="bg-coolgray border-b border-borderlight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-xl p-6 border border-borderlight shadow-card">
+              <div class="font-heading text-3xl sm:text-4xl font-extrabold text-teal-bio">$110M+</div>
+              <p class="mt-2 text-sm font-medium text-navy">Enterprise Strategic AI Portfolio Managed</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border border-borderlight shadow-card">
+              <div class="font-heading text-3xl sm:text-4xl font-extrabold text-teal-bio">12 Weeks</div>
+              <p class="mt-2 text-sm font-medium text-navy">Faster First Patient Screened (FPS)</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border border-borderlight shadow-card">
+              <div class="font-heading text-3xl sm:text-4xl font-extrabold text-teal-bio">$500K</div>
+              <p class="mt-2 text-sm font-medium text-navy">Saved Per Protocol in Repeat Vendor Costs</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border border-borderlight shadow-card">
+              <div class="font-heading text-3xl sm:text-4xl font-extrabold text-teal-bio">150+</div>
+              <p class="mt-2 text-sm font-medium text-navy">Enterprise Drug Development Initiatives Overseen</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Proposition (3-Column Grid) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-bio">Why Ascendia</p>
+          <h2 class="mt-2 font-heading text-2xl sm:text-3xl font-bold text-navy">Built for High-Stakes Life Sciences Delivery</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-2xl bg-white border border-borderlight shadow-card hover:shadow-cardHover transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-teal-soft text-teal-bio flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-navy">20 Years in BioPharma</h3>
+            <p class="mt-3 text-slatebody leading-relaxed">
+              Deep fluency across clinical operations, R&amp;D, regulatory compliance (GxP, 21 CFR Part 11), and enterprise IT&mdash;so you never have to pay a consultant to learn what an eTMF or RTSM is.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-borderlight shadow-card hover:shadow-cardHover transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-teal-soft text-teal-bio flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-navy">Built for Scale&mdash;and Startups</h3>
+            <p class="mt-3 text-slatebody leading-relaxed">
+              Experience steering $110M+ enterprise portfolios at Pfizer, AbbVie, and Seagen, distilled into agile, right-sized leadership for growing biotechs that need broad technology expertise under one roof.
+            </p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-borderlight shadow-card hover:shadow-cardHover transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-teal-soft text-teal-bio flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-navy">Dogged Execution</h3>
+            <p class="mt-3 text-slatebody leading-relaxed">
+              Strategy decks don't launch drugs or ship software. Every engagement is bespoke, candid, and relentlessly focused on crossing the finish line.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Services Snapshot -->
+      <div class="bg-coolgray border-y border-borderlight py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-bio">Core Capabilities</p>
+              <h2 class="mt-2 font-heading text-2xl sm:text-3xl font-bold text-navy">How We Help Organizations Deliver</h2>
+            </div>
+            <a href="#services" data-route="services" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-bio hover:text-teal-hover transition-colors">
+              Explore Services <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl p-7 border border-borderlight shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-navy">Technology Transformation</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Modernizing clinical, R&amp;D, and enterprise systems without breaking compliance or slowing down the science.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl p-7 border border-borderlight shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-navy">Enterprise AI Portfolio Oversight</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Moving AI from scattered pilot projects to governed, ROI-driven business-as-usual portfolios.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl p-7 border border-borderlight shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-navy">Portfolio, Program &amp; Product Delivery</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                End-to-end leadership for high-stakes initiatives ranging from $1M launches to $100M+ enterprise programs.
+              </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-2xl p-7 border border-borderlight shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-navy">Innovation Ideation &amp; Delivery</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Separating genuinely transformative ideas from expensive distractions&mdash;and building the roadmap to ship the winners.
+              </p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-white rounded-2xl p-7 border border-borderlight shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-navy">Executive Client Partnering</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Embedded, C-suite-ready leadership that aligns business, IT, and vendors around shared outcomes.
+              </p>
+            </div>
+
+            <!-- Action Card -->
+            <div class="bg-navy rounded-2xl p-7 text-white flex flex-col justify-between shadow-card">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Bespoke Engagements</p>
+                <h3 class="mt-2 font-heading text-xl font-bold">Need a tailored scope?</h3>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  Review the full breakdown of clinical, enterprise, and AI capabilities.
+                </p>
+              </div>
+              <a href="#services" data-route="services" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-300 hover:text-white transition-colors">
+                Explore Services <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA Band -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="rounded-2xl bg-navy px-8 py-14 sm:px-14 text-center text-white shadow-xl">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold max-w-2xl mx-auto">
+            Have a high-stakes initiative that can't afford to stall?
+          </h2>
+          <p class="mt-4 text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Whether you're a biotech startup building your technology foundation from scratch or a global pharma wrangling an unruly AI portfolio, let's talk about what it takes to get it done.
+          </p>
+          <div class="mt-8">
+            <a href="#contact" data-route="contact" class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-base font-semibold text-white bg-teal-bio hover:bg-teal-hover transition-all duration-200 hover:-translate-y-0.5">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: SERVICES                                                    -->
+    <!-- =================================================================== -->
+    <section id="page-services" class="page-view" aria-label="Services">
+      <!-- Page Header -->
+      <div class="bg-coolgray border-b border-borderlight py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-bio">Services</p>
+          <h1 class="mt-2 font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy max-w-3xl leading-tight">
+            Bespoke Leadership for Complex BioPharma Initiatives
+          </h1>
+          <p class="mt-5 text-lg text-slatebody max-w-3xl leading-relaxed">
+            Large consultancies send a senior partner to sell the work and a junior team to learn on your dime. Ascendia brings twenty years of hands-on executive delivery directly to your table.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Detailed Service Sections -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+
+        <!-- Service 1 -->
+        <article class="bg-white rounded-2xl p-8 sm:p-10 border border-borderlight shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block text-xs font-bold uppercase tracking-[0.16em] text-teal-bio bg-teal-soft px-3 py-1 rounded-full">01 &bull; AI Governance</span>
+              <h2 class="mt-3 font-heading text-2xl font-bold text-navy">Enterprise AI Portfolio Oversight</h2>
+              <p class="mt-3 text-slatebody leading-relaxed">
+                AI in Life Sciences is full of impressive demos and remarkably few deployed, compliant solutions. We bring discipline to the hype.
+              </p>
+            </div>
+            <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Portfolio Governance</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Transforming ad-hoc pilots into coordinated, business-as-usual (BAU) enterprise AI portfolios.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Candidate Evaluation &amp; Funding Rubrics</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Objective fund/don't-fund frameworks across clinical molecule discovery, medical affairs avatars, signal detection, and translation.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Executive KPIs &amp; Risk Management</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Transparent reporting built for CEO/CIO accountability and regulated environments.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="bg-white rounded-2xl p-8 sm:p-10 border border-borderlight shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block text-xs font-bold uppercase tracking-[0.16em] text-teal-bio bg-teal-soft px-3 py-1 rounded-full">02 &bull; Systems &amp; Compliance</span>
+              <h2 class="mt-3 font-heading text-2xl font-bold text-navy">Technology Transformation</h2>
+              <p class="mt-3 text-slatebody leading-relaxed">
+                Replacing legacy systems or scaling a startup's tech stack requires equal parts technical depth and organizational diplomacy.
+              </p>
+            </div>
+            <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Clinical &amp; R&amp;D Systems</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Architecture, vendor selection, and validation across CTMS, EDC, RTSM, ePRO, RIM, and QMS (Veeva, Medidata, Suvoda, 4G Clinical).</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Enterprise &amp; Data Platforms</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Alignment across SAP, Oracle, Salesforce, Workday, Snowflake, ServiceNow, and LeanIX.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Regulatory Rigor</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Built-in alignment with FDA, ICH, GMP, GCP, GDP, 21 CFR Part 11, and Computer System Validation (CSV).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="bg-white rounded-2xl p-8 sm:p-10 border border-borderlight shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block text-xs font-bold uppercase tracking-[0.16em] text-teal-bio bg-teal-soft px-3 py-1 rounded-full">03 &bull; Execution</span>
+              <h2 class="mt-3 font-heading text-2xl font-bold text-navy">Portfolio, Program, Project &amp; Product Delivery</h2>
+              <p class="mt-3 text-slatebody leading-relaxed">
+                From $4M international product launches to $100M+ enterprise programs, we build the operating rhythm that keeps complex work moving.
+              </p>
+            </div>
+            <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Portfolio Lifecycle Design</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Governance bodies, initiative scoring rubrics, resource planning, and enterprise budget rationalization.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">M&amp;A &amp; Post-Merger Integration</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Executing high-pressure integration workstreams on time and on budget.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Vendor &amp; CRO Oversight</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Managing external partners and software vendors so accountability stays sharp.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="bg-white rounded-2xl p-8 sm:p-10 border border-borderlight shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block text-xs font-bold uppercase tracking-[0.16em] text-teal-bio bg-teal-soft px-3 py-1 rounded-full">04 &bull; Discovery to Ship</span>
+              <h2 class="mt-3 font-heading text-2xl font-bold text-navy">Innovation Ideation &amp; Delivery</h2>
+              <p class="mt-3 text-slatebody leading-relaxed">
+                Good ideas are cheap; validated, funded, and shipped solutions are rare.
+              </p>
+            </div>
+            <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">R&amp;D Discovery Frameworks</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Structured intake and human-centered design to baseline strategic fit before capital is committed.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Zero-to-One Execution</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Taking novel concepts from whiteboard to validated rollout across clinical, regulatory, and commercial teams.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 5 -->
+        <article class="bg-white rounded-2xl p-8 sm:p-10 border border-borderlight shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block text-xs font-bold uppercase tracking-[0.16em] text-teal-bio bg-teal-soft px-3 py-1 rounded-full">05 &bull; Advisory</span>
+              <h2 class="mt-3 font-heading text-2xl font-bold text-navy">Executive Client Partner Approach</h2>
+              <p class="mt-3 text-slatebody leading-relaxed">
+                Especially valuable for growth-stage biotechs and lean executive teams needing seasoned breadth without full-time C-suite overhead.
+              </p>
+            </div>
+            <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Embedded Partnership</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Acting as a force-multiplier between scientific leadership, IT, regulatory, and vendors.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-coolgray border border-borderlight/80">
+                <h3 class="font-heading text-sm font-bold text-navy">Unvarnished Communication</h3>
+                <p class="mt-2 text-sm text-slatebody leading-relaxed">Early risk anticipation, rapid escalation resolution, and honest status updates&mdash;no sugarcoating.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bottom CTA -->
+        <div class="pt-6 text-center">
+          <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-coolgray border border-borderlight rounded-2xl px-8 py-6">
+            <span class="font-heading text-lg font-bold text-navy">Ready to scope an engagement?</span>
+            <a href="#contact" data-route="contact" class="inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-semibold text-white bg-teal-bio hover:bg-teal-hover transition-colors">
+              Contact Ascendia &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: CASE STUDIES                                                -->
+    <!-- =================================================================== -->
+    <section id="page-case-studies" class="page-view" aria-label="Case Studies">
+      <!-- Page Header -->
+      <div class="bg-coolgray border-b border-borderlight py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-bio">Track Record</p>
+          <h1 class="mt-2 font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy max-w-3xl leading-tight">
+            Proven Outcomes in High-Stakes Environments
+          </h1>
+          <p class="mt-5 text-lg text-slatebody max-w-3xl leading-relaxed">
+            A sample of complex transformations delivered across global pharma, oncology biotech, and medical device leaders.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
+
+        <!-- Case Study 1 -->
+        <article class="bg-white rounded-2xl border border-borderlight shadow-card overflow-hidden">
+          <div class="bg-navy px-8 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Global Top-10 Pharmaceutical Leader (Pfizer)</p>
+              <h2 class="mt-1 font-heading text-2xl font-bold">Scaling a $110M+ Enterprise AI Portfolio</h2>
+            </div>
+            <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20">Enterprise AI</span>
+          </div>
+          <div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">The Challenge</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Eleven disconnected AI experiments needed to evolve into a unified, enterprise-grade portfolio tied to a $650M corporate value goal under direct CEO and CIO visibility.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">The Approach</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Designed the portfolio governance model, created objective fund/don't-fund evaluation rubrics, and managed program-level risks and KPIs across prototypes and deployed solutions&mdash;including AI Clinical Molecule Candidates, AI Translation, AI Medical Affairs Avatars, and AI Signal Detection.
+              </p>
+            </div>
+            <div class="bg-teal-soft/60 rounded-xl p-5 border border-teal-bio/20">
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-teal-bio">The Result</h3>
+              <p class="mt-2.5 text-sm font-medium text-navy leading-relaxed">
+                Scaled from 11 one-off initiatives to a coordinated BAU portfolio of <strong class="text-teal-bio font-bold">100+ active initiatives</strong> and <strong class="text-teal-bio font-bold">thousands of resources</strong>, delivering clear executive accountability.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="bg-white rounded-2xl border border-borderlight shadow-card overflow-hidden">
+          <div class="bg-navy px-8 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Global Biopharma R&amp;D (AbbVie / Allergan)</p>
+              <h2 class="mt-1 font-heading text-2xl font-bold">Cutting Clinical Study Startup Time by 12 Weeks</h2>
+            </div>
+            <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20">Clinical Systems</span>
+          </div>
+          <div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">The Challenge</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Fragmented clinical trial systems and repetitive vendor setups were slowing study startups and inflating per-protocol costs.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">The Approach</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Led a cross-functional regulatory, clinical, and R&amp;D IS team to overhaul requirements, vendor collaboration, and validation&mdash;creating a scalable, best-of-breed "core" clinical systems model (EDC, RTSM, ePRO).
+              </p>
+            </div>
+            <div class="bg-teal-soft/60 rounded-xl p-5 border border-teal-bio/20">
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-teal-bio">The Result</h3>
+              <p class="mt-2.5 text-sm font-medium text-navy leading-relaxed">
+                Accelerated First Patient Screened (FPS) by <strong class="text-teal-bio font-bold">12 weeks</strong>, reduced repeat vendor costs by <strong class="text-teal-bio font-bold">$500,000 per protocol</strong>, and accelerated <strong class="text-teal-bio font-bold">30+ study starts</strong> in the first 18 months.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 3 -->
+        <article class="bg-white rounded-2xl border border-borderlight shadow-card overflow-hidden">
+          <div class="bg-navy px-8 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Innovative Oncology Biotech (Seagen)</p>
+              <h2 class="mt-1 font-heading text-2xl font-bold">Globalizing R&amp;D IT for an International Oncology Launch</h2>
+            </div>
+            <span class="inline-flex self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20">Global Launch &amp; M&amp;A</span>
+          </div>
+          <div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">The Challenge</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Preparing for the company's first international oncology launch required building global development, manufacturing, and commercialization capabilities from the ground up&mdash;while maturing enterprise portfolio management.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">The Approach</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Beachheaded the organization's first portfolio management function, led a 20-person international technical business analyst team across 150+ initiatives, and guided the $4M multi-year international launch IT portfolio.
+              </p>
+            </div>
+            <div class="bg-teal-soft/60 rounded-xl p-5 border border-teal-bio/20">
+              <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-teal-bio">The Result</h3>
+              <p class="mt-2.5 text-sm font-medium text-navy leading-relaxed">
+                Delivered a <strong class="text-teal-bio font-bold">50+ initiative</strong> cross-functional portfolio supporting global launch readiness, established enterprise-wide budget scoring and roadmap governance, and drove on-time, on-budget enterprise integration workstreams following Pfizer's acquisition.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Additional Regulated Delivery Highlights -->
+        <div class="pt-4">
+          <h2 class="font-heading text-2xl font-bold text-navy mb-6">Additional Regulated Delivery Highlights</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-coolgray rounded-2xl p-7 border border-borderlight">
+              <h3 class="font-heading text-lg font-bold text-navy">Medical Device &amp; Regulatory Systems</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Full-lifecycle requirements, custom software delivery, and validation for Johnson &amp; Johnson's end-to-end patient/device tracking system, Allergan's Breast Implant Device Tracking modernization, and custom FDA Sunshine Act reporting.
+              </p>
+            </div>
+            <div class="bg-coolgray rounded-2xl p-7 border border-borderlight">
+              <h3 class="font-heading text-lg font-bold text-navy">Medical Affairs Strategy</h3>
+              <p class="mt-2.5 text-sm text-slatebody leading-relaxed">
+                Developed and delivered an <strong class="text-navy font-semibold">$8M Medical Affairs strategy and portfolio</strong> as Executive Client Partner.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: ABOUT                                                       -->
+    <!-- =================================================================== -->
+    <section id="page-about" class="page-view" aria-label="About">
+      <!-- Page Header -->
+      <div class="bg-coolgray border-b border-borderlight py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-bio">Leadership</p>
+          <h1 class="mt-2 font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy">
+            Meet Sam Gramlich, MBA
+          </h1>
+          <p class="mt-3 text-lg font-medium text-slate-600">
+            Principal &amp; Founder, Ascendia Consulting Partners
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: Portrait Placeholder + Education -->
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Executive Portrait Placeholder -->
+            <div class="bg-coolgray rounded-2xl border border-borderlight p-6 text-center">
+              <div class="aspect-[4/4] w-full rounded-xl bg-gradient-to-br from-navy to-[#183E61] flex flex-col items-center justify-center text-white shadow-inner">
+                <span class="font-heading text-5xl font-extrabold tracking-wider">SG</span>
+                <span class="mt-3 text-xs uppercase tracking-[0.2em] text-teal-300">Executive Portrait</span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500">Replace with <code class="bg-white px-1.5 py-0.5 rounded border border-borderlight text-navy">headshot.jpg</code></p>
+            </div>
+
+            <!-- Education & Credentials Card -->
+            <div class="bg-white rounded-2xl border border-borderlight p-6 shadow-card">
+              <h2 class="font-heading text-sm font-bold uppercase tracking-[0.14em] text-teal-bio">Education &amp; Credentials</h2>
+              <ul class="mt-4 space-y-4">
+                <li class="border-l-2 border-teal-bio pl-4">
+                  <div class="font-heading font-bold text-navy">M.B.A.</div>
+                  <div class="text-sm text-slate-600">University of California</div>
+                </li>
+                <li class="border-l-2 border-navy/30 pl-4">
+                  <div class="font-heading font-bold text-navy">B.A., Physics</div>
+                  <div class="text-sm text-slate-600">Walla Walla University</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: The Story + Technical Fluency + Outside the Office -->
+          <div class="lg:col-span-8 space-y-10">
+            <div class="space-y-5 text-base sm:text-lg text-slatebody leading-relaxed">
+              <p class="font-heading text-xl sm:text-2xl font-bold text-navy leading-snug">
+                Most consulting firms specialize in either high-level strategy or deep technical execution&mdash;and charge you twice to bridge the gap between them. Ascendia Consulting Partners was built to close that gap.
+              </p>
+              <p>
+                I have spent more than 20 years at the intersection of Life Sciences, clinical operations, and enterprise technology. Along the way, I have led a $110M+ enterprise AI portfolio at Pfizer, built Seagen's first enterprise portfolio management function from scratch, modernized global clinical systems at AbbVie (Allergan), and run a $1.5M boutique consulting P&amp;L as Vice President at Portford Solutions Group.
+              </p>
+              <p>
+                My approach is straightforward: open communication, a healthy dose of dry humor when things get absurd, and a dogged refusal to let critical initiatives stall in committee. Whether I am advising a biotech founder on their first technology roadmap or aligning thousands of resources across a global pharma transformation, the goal is the same&mdash;simplify the complex, anticipate the risks, and ship the result.
+              </p>
+            </div>
+
+            <!-- Domain & Technical Fluency -->
+            <div class="bg-white rounded-2xl border border-borderlight p-7 sm:p-8 shadow-card space-y-6">
+              <h2 class="font-heading text-xl font-bold text-navy">Domain &amp; Technical Fluency</h2>
+
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-teal-bio mb-3">Clinical &amp; Regulatory</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">CTMS</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">EDC</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">RTSM</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">ePRO</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">RIM</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">QMS</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">eTMF</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Inspection Readiness</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">GMP / GCP / GDP</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">FDA</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">ICH</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">21 CFR Part 11</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">CSV</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-teal-bio mb-3">Enterprise &amp; AI</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Veeva</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Medidata</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Suvoda</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">4G Clinical</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">SAP</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Oracle</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Salesforce</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Workday</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Snowflake</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">PowerBI</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">ServiceNow</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">LeanIX</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Anthropic</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Gemini</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Copilot</span>
+                  <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-coolgray text-navy border border-borderlight">Custom-Trained Models</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Outside the Office Card -->
+            <div class="bg-coolgray rounded-2xl border border-borderlight p-7 sm:p-8">
+              <h2 class="font-heading text-lg font-bold text-navy">Outside the Office</h2>
+              <p class="mt-2.5 text-slatebody leading-relaxed">
+                Based in Seattle, WA. When I'm not untangling enterprise portfolios, you can usually find me mountain biking, long-distance backpacking, driving 4x4 trails across the Pacific Northwest, woodworking, tinkering with circuits and AI gadgets, or disappearing into a good sci-fi novel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: CONTACT                                                     -->
+    <!-- =================================================================== -->
+    <section id="page-contact" class="page-view" aria-label="Contact">
+      <!-- Page Header -->
+      <div class="bg-coolgray border-b border-borderlight py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-bio">Contact</p>
+          <h1 class="mt-2 font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy">
+            Let's Talk About What You're Building
+          </h1>
+          <p class="mt-4 text-lg text-slatebody max-w-2xl leading-relaxed">
+            Tell me a bit about your initiative, timeline, or bottleneck. No sales pitch&mdash;just a direct conversation about whether Ascendia is the right fit to help.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: Formspree-Ready Contact Form -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-borderlight p-8 sm:p-10 shadow-card">
+            <form id="contact-form" action="https://formspree.io/f/mjyrgneg" method="POST" class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="name" class="block text-sm font-semibold text-navy mb-2">Name <span class="text-teal-bio">*</span></label>
+                  <input type="text" id="name" name="name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-lg border border-borderlight bg-white text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-bio focus:border-transparent transition" />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-navy mb-2">Work Email <span class="text-teal-bio">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="jane@biotech.com" class="w-full px-4 py-3 rounded-lg border border-borderlight bg-white text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-bio focus:border-transparent transition" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="company" class="block text-sm font-semibold text-navy mb-2">Company / Organization</label>
+                  <input type="text" id="company" name="company" placeholder="Organization name" class="w-full px-4 py-3 rounded-lg border border-borderlight bg-white text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-bio focus:border-transparent transition" />
+                </div>
+                <div>
+                  <label for="topic" class="block text-sm font-semibold text-navy mb-2">How can we help?</label>
+                  <select id="topic" name="topic" class="w-full px-4 py-3 rounded-lg border border-borderlight bg-white text-navy focus:outline-none focus:ring-2 focus:ring-teal-bio focus:border-transparent transition">
+                    <option value="Enterprise AI Oversight">Enterprise AI Oversight</option>
+                    <option value="Technology Transformation">Technology Transformation</option>
+                    <option value="Portfolio / Program Delivery">Portfolio / Program Delivery</option>
+                    <option value="Startup Advisory / Client Partner">Startup Advisory / Client Partner</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-navy mb-2">Project Details / Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Share a brief overview of your goals, timeline, or current challenges..." class="w-full px-4 py-3 rounded-lg border border-borderlight bg-white text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-bio focus:border-transparent transition"></textarea>
+              </div>
+
+              <!-- Inline Form Status Banner (Replaces alert) -->
+              <div id="form-status" class="hidden rounded-xl p-4 text-sm leading-relaxed" role="status" aria-live="polite"></div>
+
+              <div>
+                <button id="submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-base font-semibold text-white bg-teal-bio hover:bg-teal-hover shadow-sm transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed">
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Direct Contact Info Card -->
+          <div class="lg:col-span-5 bg-navy text-white rounded-2xl p-8 sm:p-10 shadow-card space-y-8">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Direct Contact</p>
+              <h2 class="mt-2 font-heading text-2xl font-bold">Sam Gramlich, MBA</h2>
+              <p class="mt-1 text-sm text-slate-300">Principal &amp; Founder, Ascendia Consulting Partners</p>
+            </div>
+
+            <div class="space-y-5 text-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 text-teal-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Location</div>
+                  <div class="text-slate-300 mt-0.5">Seattle, WA<br />Serving BioPharma &amp; Life Sciences clients nationwide and globally</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 text-teal-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Email</div>
+                  <a href="mailto:samgramlich@gmail.com" class="text-teal-300 hover:text-white transition-colors mt-0.5 inline-block">samgramlich@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 text-teal-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Phone</div>
+                  <a href="tel:9497328139" class="text-teal-300 hover:text-white transition-colors mt-0.5 inline-block">(949) 732-8139</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 text-teal-300">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">LinkedIn</div>
+                  <a href="https://www.linkedin.com/in/samgramlich" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:text-white transition-colors mt-0.5 inline-block">linkedin.com/in/samgramlich</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-dark text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+
+        <!-- Footer Logo -->
+        <a href="#home" data-route="home" class="flex items-center gap-3 group">
+          <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="44" height="44" rx="10" fill="#173A5C" />
+            <path d="M10 31L22 11L34 31H28.8L22 19.6L15.2 31H10Z" fill="#FFFFFF" />
+            <path d="M16.5 31L22 21.8L27.5 31H23.6L22 28.2L20.4 31H16.5Z" fill="#14A3A8" />
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-heading font-extrabold text-lg tracking-[0.14em] text-white">ASCENDIA</span>
+            <span class="text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase mt-1">Consulting Partners</span>
+          </div>
+        </a>
+
+        <!-- Quick Navigation Links -->
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer Navigation">
+          <a href="#home" data-route="home" class="hover:text-white transition-colors">Home</a>
+          <a href="#services" data-route="services" class="hover:text-white transition-colors">Services</a>
+          <a href="#case-studies" data-route="case-studies" class="hover:text-white transition-colors">Case Studies</a>
+          <a href="#about" data-route="about" class="hover:text-white transition-colors">About</a>
+          <a href="#contact" data-route="contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Location & LinkedIn -->
+        <div class="flex items-center gap-5 text-sm">
+          <span class="text-slate-400">Seattle, WA</span>
+          <a href="https://www.linkedin.com/in/samgramlich" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-teal-300 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>&copy; 2026 Ascendia Consulting Partners. All rights reserved.</p>
+        <p>BioPharma &bull; Biotechnology &bull; Life Sciences Advisory</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT: ROUTING, MOBILE MENU & FORMSPREE HANDLING         -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // SEO Titles for each route
+      const routeTitles = {
+        home: 'Ascendia Consulting Partners | BioPharma Tech & AI Advisory',
+        services: 'Services | Ascendia Consulting Partners',
+        'case-studies': 'Case Studies | Ascendia Consulting Partners',
+        about: 'About Sam Gramlich, MBA | Ascendia Consulting Partners',
+        contact: 'Contact | Ascendia Consulting Partners',
+      };
+
+      const validRoutes = Object.keys(routeTitles);
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+
+      /**
+       * Closes the mobile navigation drawer.
+       */
+      function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        iconHamburger.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      /**
+       * Switches the active page view, updates document.title,
+       * highlights the active navigation link, and scrolls smoothly to top.
+       */
+      function navigateTo(route, updateHash = true) {
+        const targetRoute = validRoutes.includes(route) ? route : 'home';
+
+        // Toggle page views
+        document.querySelectorAll('.page-view').forEach((section) => {
+          section.classList.toggle('active', section.id === `page-${targetRoute}`);
+        });
+
+        // Update desktop active nav link
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.classList.toggle('active-link', link.dataset.route === targetRoute);
+        });
+
+        // Update mobile active nav link
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          const isActive = link.dataset.route === targetRoute;
+          link.classList.toggle('bg-coolgray', isActive);
+          link.classList.toggle('text-teal-bio', isActive);
+          link.classList.toggle('font-semibold', isActive);
+        });
+
+        // Update browser tab title
+        document.title = routeTitles[targetRoute];
+
+        // Update URL hash if requested
+        if (updateHash && window.location.hash !== `#${targetRoute}`) {
+          history.pushState(null, '', `#${targetRoute}`);
+        }
+
+        closeMobileMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Attach click listeners to all internal route links
+      document.querySelectorAll('[data-route]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo(el.dataset.route, true);
+        });
+      });
+
+      // Handle browser back/forward hash changes
+      window.addEventListener('hashchange', () => {
+        const hashRoute = window.location.hash.replace('#', '') || 'home';
+        navigateTo(hashRoute, false);
+      });
+
+      // Mobile menu toggle button
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          iconHamburger.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      // Initialize route on page load
+      const initialRoute = window.location.hash.replace('#', '') || 'home';
+      navigateTo(initialRoute, false);
+
+      // =====================================================================
+      // Contact Form Handling (Formspree Integration + Preview Mode Guard)
+      // =====================================================================
+      const contactForm = document.getElementById('contact-form');
+      const formStatus = document.getElementById('form-status');
+      const submitBtn = document.getElementById('submit-btn');
+
+      function showFormStatus(type, message) {
+        formStatus.classList.remove(
+          'hidden',
+          'bg-teal-soft',
+          'text-navy',
+          'border',
+          'border-teal-bio/30',
+          'bg-red-50',
+          'text-red-800',
+          'border-red-200'
+        );
+
+        if (type === 'success') {
+          formStatus.classList.add('bg-teal-soft', 'text-navy', 'border', 'border-teal-bio/30');
+        } else {
+          formStatus.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        }
+
+        formStatus.textContent = message;
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const actionUrl = contactForm.getAttribute('action') || '';
+
+          // Preview mode detection when Formspree placeholder ID has not yet been replaced
+          if (actionUrl.includes('YOUR_FORMSPREE_ID')) {
+            showFormStatus(
+              'success',
+              'Preview Mode: Your message was validated locally. Once you replace YOUR_FORMSPREE_ID in index.html with your free Formspree endpoint, submissions will route straight to your email.'
+            );
+            contactForm.reset();
+            return;
+          }
+
+          // Live Formspree submission via fetch
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+
+          try {
+            const response = await fetch(actionUrl, {
+              method: 'POST',
+              body: new FormData(contactForm),
+              headers: { Accept: 'application/json' },
+            });
+
+            if (response.ok) {
+              showFormStatus(
+                'success',
+                'Thank you for reaching out. Your message has been sent and Sam will follow up shortly.'
+              );
+              contactForm.reset();
+            } else {
+              showFormStatus(
+                'error',
+                'Something went wrong submitting the form. Please try again or email samgramlich@gmail.com directly.'
+              );
+            }
+          } catch (err) {
+            showFormStatus(
+              'error',
+              'Network error. Please check your connection or email samgramlich@gmail.com directly.'
+            );
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
